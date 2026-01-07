@@ -1,0 +1,19 @@
+INSERT INTO invoice_settlements 
+(invoice_id, received_amount, old_received_amount, new_received_amount, due_after_settlement, received_date, created_at, updated_at)
+
+SELECT 
+    i.id,
+    i.received_amount,
+    0,
+    i.received_amount,
+    0,
+    DATE(i.updated_at),
+    NOW(),
+    NOW()
+FROM invoices i
+WHERE i.type = 2
+  AND i.due_amount = 0
+  AND i.id NOT IN (
+      SELECT invoice_id 
+      FROM invoice_settlements
+  );
